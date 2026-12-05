@@ -1,0 +1,13 @@
+services:
+  localstack:
+    container_name: "cloudsentinel-localstack"
+    image: localstack/localstack:3.0.0
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - SERVICES=ec2,iam,sns,dynamodb,lambda,cloudwatch,events
+      - DEBUG=1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
