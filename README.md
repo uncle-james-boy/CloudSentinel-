@@ -89,4 +89,4 @@ This codebase is **100% portable**. To deploy to a real AWS account:
 ## 📈 Future Improvements
 - Add a Dead Letter Queue (DLQ) to the SNS/Lambda integration for failed remediation attempts.
 - Implement Terraform remote state management using an S3 backend and DynamoDB state locking.
-- Add a GitHub Actions CI/CD workflow to run Jest tests and `terraform fmt/validate` on every pull request.
+- 2705 Added a GitHub Actions CI/CD workflow to automatically run Jest tests and `terraform fmt/validate` on every push and pull request.
