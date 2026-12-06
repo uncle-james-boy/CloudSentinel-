@@ -12,3 +12,9 @@
 - **Why:** The `awslocal` Python wrapper struggles to resolve Windows user paths when executed inside the Git Bash environment.
 - **Fix:** Bypassed the deprecated wrapper entirely. Used the native `aws` CLI with the `--endpoint-url=http://localhost:4566` flag.
 - **Learned:** Relying on third-party wrappers can introduce environment-specific bugs. Using the native AWS CLI with explicit endpoint flags is more robust, universally compatible, and is the industry-standard way to interact with custom or emulated AWS environments.
+
+## 2026-12-06 · Validating auto-remediation with Jest mocks and simulation scripts
+- **Tried:** Testing the Lambda handler and CloudWatch alarm integration.
+- **Challenge:** Hitting real endpoints (even LocalStack) during unit tests is slow, flaky, and violates the principle of isolated unit testing.
+- **Fix:** Implemented `aws-sdk-client-mock` to intercept AWS SDK v3 `send()` calls. Created a `simulate-alarm.sh` bash script to force the CloudWatch alarm state without needing actual CPU load.
+- **Learned:** Mocking external dependencies makes tests deterministic and lightning-fast. Simulation scripts are invaluable for "fire drills" to prove event-driven pipelines work end-to-end without manual, multi-step console clicking.

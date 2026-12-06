@@ -6,11 +6,16 @@
   "main": "src/index.js",
   "type": "commonjs",
   "scripts": {
-    "install:clean": "npm install --omit=dev"
+    "install:clean": "npm install --omit=dev",
+    "test": "jest"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.800.0",
     "@aws-sdk/client-ec2": "^3.800.0",
     "@aws-sdk/util-dynamodb": "^3.800.0"
+  },
+  "devDependencies": {
+    "aws-sdk-client-mock": "^4.1.0",
+    "jest": "^29.7.0"
   }
 }
