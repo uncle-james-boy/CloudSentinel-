@@ -1,0 +1,16 @@
+{
+  "name": "cloudsentinel-remediation-handler",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LocalStack SNS-triggered EC2 quarantine handler for CloudSentinel",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "install:clean": "npm install --omit=dev"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.800.0",
+    "@aws-sdk/client-ec2": "^3.800.0",
+    "@aws-sdk/util-dynamodb": "^3.800.0"
+  }
+}
