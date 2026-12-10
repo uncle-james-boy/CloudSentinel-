@@ -6,9 +6,6 @@ const { marshall } = require("@aws-sdk/util-dynamodb");
 const dynamodb = new DynamoDBClient({});
 const ec2 = new EC2Client({});
 
-// A fixed fallback keeps local demo messages usable when they are not JSON.
-const MOCK_INSTANCE_ID = "i-587edf07de1e3d8ff";
-
 function extractInstanceId(message) {
   try {
     const parsed = JSON.parse(message);
@@ -16,11 +13,11 @@ function extractInstanceId(message) {
       return parsed.instance_id;
     }
   } catch (error) {
-    console.log("SNS message was not JSON; using mock instance ID", error.message);
+    console.log("SNS message was not valid JSON; checking configured target fallback", error.message);
   }
 
-  console.log("SNS message did not contain instance_id; using mock instance ID");
-  return MOCK_INSTANCE_ID;
+  console.log("SNS message did not contain instance_id; checking configured target fallback");
+  return undefined;
 }
 
 exports.handler = async (event) => {
@@ -43,7 +40,6 @@ exports.handler = async (event) => {
     }
 
     const message = snsRecord.Message;
-    const instanceId = extractInstanceId(message);
     incidentId = crypto.randomUUID();
     const timestamp = new Date().toISOString();
 
@@ -56,7 +52,13 @@ exports.handler = async (event) => {
         message,
       }),
     }));
-    console.log("Recorded incident", incidentId, "for instance", instanceId);
+    console.log("Recorded incident", incidentId);
+
+    const instanceId = extractInstanceId(message) || process.env.TARGET_INSTANCE_ID;
+    if (!instanceId) {
+      throw new Error("SNS message must include instance_id or TARGET_INSTANCE_ID must be configured");
+    }
+    console.log("Processing incident", incidentId, "for instance", instanceId);
 
     const described = await ec2.send(new DescribeInstancesCommand({
       InstanceIds: [instanceId],

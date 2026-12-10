@@ -50,9 +50,10 @@ resource "aws_lambda_function" "remediation" {
 
   environment {
     variables = {
-      INCIDENTS_TABLE  = aws_dynamodb_table.incidents.name
-      NORMAL_SG_ID     = aws_security_group.normal.id
-      QUARANTINE_SG_ID = aws_security_group.quarantine.id
+      INCIDENTS_TABLE    = aws_dynamodb_table.incidents.name
+      NORMAL_SG_ID       = aws_security_group.normal.id
+      QUARANTINE_SG_ID   = aws_security_group.quarantine.id
+      TARGET_INSTANCE_ID = aws_instance.target.id
     }
   }
 
